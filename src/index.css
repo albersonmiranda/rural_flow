@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-banestes-blue: #0052A1;
+  --color-banestes-light: #F8FAFC;
+  --color-banestes-green: #10B981;
+  --color-banestes-danger: #EF4444;
+  --color-banestes-text: #1E293B;
+  --color-banestes-gray: #64748B;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-banestes-light);
+    color: var(--color-banestes-text);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .banestes-gradient {
+    background: linear-gradient(135deg, #0052A1, #003A70);
+  }
+}
+
+/* Banestices para o React Flow */
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__edge-path {
+  stroke: #94a3b8 !important;
+  stroke-width: 2px;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke: #0052A1 !important;
+}
+
+.react-flow__edge-text {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  fill: #475569 !important;
+}
+
+.react-flow__edge-textbg {
+  fill: white !important;
+  rx: 4px;
+  ry: 4px;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background: white !important;
+  border: 2px solid #0052A1 !important;
+}
+
+.flow-controls {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.flow-controls button {
+  background: white !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+  fill: #64748b !important;
+}
+
+.flow-controls button:hover {
+  background: #f8fafc !important;
+  color: #0052A1 !important;
+  fill: #0052A1 !important;
+}
+
+.flow-minimap {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+}
+
+/* Esconder os handles visualmente mas manter clicável */
+.node-decision__handle {
+  width: 10px !important;
+  height: 10px !important;
+  opacity: 0;
+  pointer-events: all;
+  border: none !important;
+}
