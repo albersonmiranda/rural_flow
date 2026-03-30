@@ -40,7 +40,27 @@ export interface FlowCallNodeData {
   targetFlowId?: string;
 }
 
-export type FlowNodeData = (StartData | DecisionData | ResultNodeData | InputNodeData | FlowCallNodeData) & {
+export interface EmailData {
+  [key: string]: unknown;
+  kind: "email";
+  recipient: string;
+  body: string;
+}
+
+export interface ApprovalData {
+  [key: string]: unknown;
+  kind: "approval";
+  area: string;
+  description: string;
+}
+
+export interface DocumentData {
+  [key: string]: unknown;
+  kind: "document";
+  label: string;
+}
+
+export type FlowNodeData = (StartData | DecisionData | ResultNodeData | InputNodeData | FlowCallNodeData | EmailData | ApprovalData | DocumentData) & {
   // UI Interactive State (injected at runtime)
   isVisited?: boolean;
   isActive?: boolean;

@@ -20,15 +20,15 @@ export function FlowCallNode({ data }: FlowCallNodeProps) {
           <Workflow size={20} />
         </div>
         <div className="flex flex-col">
-          <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Subfluxo</span>
+          <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Subflow</span>
           <span className="font-black text-slate-800 leading-tight">
-            {String(data.label || "Chamar Fluxo")}
+            {String(data.label || "Call Flow")}
           </span>
         </div>
       </div>
       
       <div className="text-xs text-slate-500 font-medium bg-slate-50 p-2 rounded-lg border border-slate-100 line-clamp-2">
-        Alvo: {data.targetFlowId ? <span className="font-mono text-amber-600">{String(data.targetFlowId)}</span> : <span className="text-slate-400 italic">Não vinculado</span>}
+        Target: {data.targetFlowId ? <span className="font-mono text-amber-600">{String(data.targetFlowId)}</span> : <span className="text-slate-400 italic">Not linked</span>}
       </div>
 
       <Handle 

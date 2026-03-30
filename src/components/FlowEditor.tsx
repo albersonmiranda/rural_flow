@@ -17,6 +17,9 @@ import { DecisionNode } from "./nodes/DecisionNode";
 import { ResultNode } from "./nodes/ResultNode";
 import { InputNode } from "./nodes/InputNode";
 import { FlowCallNode } from "./nodes/FlowCallNode";
+import { EmailNode } from "./nodes/EmailNode";
+import { ApprovalNode } from "./nodes/ApprovalNode";
+import { DocumentNode } from "./nodes/DocumentNode";
 import { Sidebar } from "./Sidebar";
 import { PropertyPanel } from "./PropertyPanel";
 import type { FlowNode, FlowEdge } from "../types/flow";
@@ -27,6 +30,9 @@ const nodeTypes: NodeTypes = {
   resultNode: ResultNode,
   inputNode: InputNode,
   flowCallNode: FlowCallNode,
+  emailNode: EmailNode,
+  approvalNode: ApprovalNode,
+  documentNode: DocumentNode,
 };
 
 interface FlowEditorProps {
@@ -46,7 +52,7 @@ export function FlowEditor({ nodes, edges, setNodes, setEdges, onNodesChange, on
   const onConnect: OnConnect = useCallback((params) => {
     const newEdge = { 
       ...params, 
-      label: "Novo Caminho", 
+      label: "New Path", 
       id: `e_${Date.now()}`,
       data: { conditions: "" }
     } as any;
@@ -71,12 +77,18 @@ export function FlowEditor({ nodes, edges, setNodes, setEdges, onNodesChange, on
         type: nodeType,
         position,
         data: nodeType === "decisionNode" 
-          ? { kind: "decision", question: "Nova Pergunta...", options: [] } as any
+          ? { kind: "decision", question: "New Question...", options: [] } as any
           : nodeType === "inputNode"
-          ? { kind: "input", question: "Nova Busca", variableName: "var" } as any
+          ? { kind: "input", question: "New List Search", variableName: "var" } as any
           : nodeType === "flowCallNode"
-          ? { kind: "flowCall", label: "Chama Subfluxo", targetFlowId: "" } as any
-          : { kind: "result", title: "Novo Resultado", section: "", summary: "", eligible: true } as any,
+          ? { kind: "flowCall", label: "Call Subflow", targetFlowId: "" } as any
+          : nodeType === "emailNode"
+          ? { kind: "email", recipient: "example@email.com", body: "Hello..." } as any
+          : nodeType === "approvalNode"
+          ? { kind: "approval", area: "Manager", description: "Please approve..." } as any
+          : nodeType === "documentNode"
+          ? { kind: "document", label: "Upload Budget PDF" } as any
+          : { kind: "result", title: "New Result", section: "", summary: "", eligible: true } as any,
       };
 
       setNodes((nds) => nds.concat(newNode));

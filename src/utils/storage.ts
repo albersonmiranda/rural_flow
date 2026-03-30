@@ -1,5 +1,5 @@
 import type { FlowNode, FlowEdge } from "../types/flow";
-import { initialNodes, initialEdges } from "../data/pronafFlow";
+import { onboardingNodes, onboardingEdges, itAssetNodes, itAssetEdges } from "../data/exampleFlow";
 
 export interface FlowProject {
   id: string;
@@ -9,7 +9,7 @@ export interface FlowProject {
   edges: FlowEdge[];
 }
 
-const STORAGE_KEY = "rural_flows_v1";
+const STORAGE_KEY = "smart_flows_v1";
 
 export function getFlows(): FlowProject[] {
   try {
@@ -45,13 +45,23 @@ export function deleteFlow(id: string): void {
 }
 
 function seedInitialFlow(): FlowProject[] {
-  const defaultFlow: FlowProject = {
-    id: "pronaf-default",
-    name: "Crédito Rural PRONAF (Exemplo)",
+  const onboardingFlow: FlowProject = {
+    id: "onboarding-process",
+    name: "Employee Onboarding (Main Showcase)",
     lastModified: Date.now(),
-    nodes: initialNodes,
-    edges: initialEdges
+    nodes: onboardingNodes,
+    edges: onboardingEdges
   };
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify([defaultFlow]));
-  return [defaultFlow];
+
+  const itAssetsFlow: FlowProject = {
+    id: "it-assets-provisioning",
+    name: "IT Assets Provisioning (Subflow)",
+    lastModified: Date.now(),
+    nodes: itAssetNodes,
+    edges: itAssetEdges
+  };
+
+  const flows = [onboardingFlow, itAssetsFlow];
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(flows));
+  return flows;
 }

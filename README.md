@@ -1,53 +1,43 @@
-# Rural Flow - Editor de Fluxo Operacional para Crédito Rural
+# SmartFlow
 
-O **Rural Flow** é um protótipo interativo e dinâmico desenvolvido para simplificar a análise de elegibilidade e o direcionamento de linhas de crédito rural. O projeto substitui planilhas complexas por um editor visual intuitivo.
+**SmartFlow** is a prototype for showcasing the capabilities of a visual tool for creating and managing dynamic operational flows and decision trees. Built with React, TypeScript, and React Flow, it allows you to build complex logic through a drag-and-drop interface and run it in a guided simulation mode.
 
-## Funcionalidades
+Since I frequently suggest the creation of such tools to stakeholders, I decided to create this repo.
 
-- **Editor de Fluxo Visual**: Interface drag-and-drop baseada em nós para criar árvores de decisão complexas.
-- **Formulários para Entrevista**: Interface focada no gerente, convertendo o fluxograma em uma experiência de formulários guiada.
-- **Roteamento Inteligente (Bucketing)**: Suporte a grandes listas de opções (ex: dezenas de empreendimentos) mapeadas diretamente em conectores.
-- **Subfluxos**: Capacidade de um fluxo chamar outro, permitindo a criação de processos modulares e reutilizáveis.
+## Features
 
-## Stack
+- **Visual Editor**: Create nodes representing questions, data inputs, subflow calls, and results.
+- **Flow Runner**: Navigate through the flows with a clean, user-friendly interface.
+- **Dynamic Branching**: Route logic based on specific conditions or list selections.
+- **Subflow Support**: Connect different flows, allowing for complex and modular process design.
 
-- **React**
-- **TypeScript**
-- **Vite**
-- **Tailwind CSS**
-- **React Flow (@xyflow/react)**: Motor de visualização e manipulação de fluxogramas (nós e arestas).
-- **Lucide React**: Conjunto de ícones vetoriais modernos.
-- **LocalStorage API**: Como protótipo, tudo é salvo localmente no front.
+## Tech Stack
 
-## Como Executar
+- **Framework**: [React 19](https://reactjs.org/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Visual Mapping**: [@xyflow/react](https://reactflow.dev/) (React Flow)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-### Pré-requisitos
+## Getting Started
 
-- Node.js
-- npm ou yarn
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-### Instalação
+2. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-1. Clone o repositório.
-2. No diretório raiz, instale as dependências:
-  ```bash
-  npm install
-  ```
+## Project Structure
 
-### Desenvolvimento
+- `src/components`: UI components (Editor, Flow Runner, Property Panel, Custom Nodes).
+- `src/types`: TypeScript interfaces for flow and project logic.
+- `src/utils`: Utility functions (Storage, Helpers).
+- `src/data`: Initial seed data and example flows.
 
-Inicie o servidor de desenvolvimento:
+## License
 
-```bash
-npm run dev
-```
-Acesse `http://localhost:5173` no seu navegador.
-
-## Arquitetura
-
-- `/src/components`: Editor, Simulador, Home, Nodes.
-- `/src/types`: Definições de tipos TypeScript.
-- `/src/utils`: Utilitários.
-- `/src/data`: Sementes e fluxos fixos para exemplo.
-
----
+This project is available under the MIT License.
