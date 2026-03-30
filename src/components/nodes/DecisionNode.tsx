@@ -7,12 +7,12 @@ export function DecisionNode({ data }: { data: FlowNodeData }) {
       <Handle
         type="target"
         position={Position.Top}
-        className="!w-3 !h-3 !bg-white !border-2 !border-banestes-blue"
+        className="!w-3 !h-3 !bg-white !border-2 !border-primary-blue"
       />
 
       <div className="bg-slate-50 border-b border-slate-200 p-3">
-        <span className="text-[9px] font-bold uppercase tracking-tighter text-banestes-blue">
-          Pergunta
+        <span className="text-[9px] font-bold uppercase tracking-tighter text-primary-blue">
+          Question
         </span>
         <p className="text-sm font-semibold text-slate-800 mt-1">
           {data.question as string}
@@ -22,7 +22,7 @@ export function DecisionNode({ data }: { data: FlowNodeData }) {
       <Handle
         type="source"
         position={Position.Bottom}
-        className="!w-3 !h-3 !bg-white !border-2 !border-banestes-blue"
+        className="!w-3 !h-3 !bg-white !border-2 !border-primary-blue"
       />
     </div>
   );
