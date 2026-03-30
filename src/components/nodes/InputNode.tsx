@@ -8,11 +8,11 @@ interface InputNodeProps {
 
 export function InputNode({ data }: InputNodeProps) {
   return (
-    <div className="bg-white border-2 border-banestes-blue/30 rounded-2xl p-4 shadow-lg min-w-[280px] font-sans relative">
+    <div className="bg-white border-2 border-primary-blue/30 rounded-2xl p-4 shadow-lg min-w-[280px] font-sans relative">
       <Handle 
         type="target" 
         position={Position.Top} 
-        className="w-3 h-3 bg-banestes-blue border-2 border-white"
+        className="w-3 h-3 bg-primary-blue border-2 border-white"
       />
       
       <div className="flex items-center gap-3 mb-3">
@@ -20,21 +20,21 @@ export function InputNode({ data }: InputNodeProps) {
           <Keyboard size={20} />
         </div>
         <div className="flex flex-col">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Coleta de Dados</span>
+          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Data Collection</span>
           <span className="font-black text-slate-800 leading-tight">
-            {String(data.question || "Nova Entrada")}
+            {String(data.question || "New Entry")}
           </span>
         </div>
       </div>
       
       <div className="text-xs text-slate-500 font-medium bg-slate-50 p-2 rounded-lg border border-slate-100 line-clamp-2">
-        Variável: <span className="font-mono text-purple-600">{String(data.variableName || "var")}</span>
+        Variable: <span className="font-mono text-purple-600">{String(data.variableName || "var")}</span>
       </div>
 
       <Handle 
         type="source" 
         position={Position.Bottom} 
-        className="w-3 h-3 bg-banestes-blue border-2 border-white"
+        className="w-3 h-3 bg-primary-blue border-2 border-white"
       />
     </div>
   );
